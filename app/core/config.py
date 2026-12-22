@@ -27,12 +27,13 @@ class Settings(BaseSettings):
         return value
 
 class DBSettings(BaseSettings):
-    DATABASE_USERNAME: str
-    DATABASE_PASSWORD: str
-    DATABASE_HOST: str
-    DATABASE_PORT: int
-    DATABASE_NAME: str
-    DRIVER: str
+    DATABASE_URL: str
+    # DATABASE_USERNAME: str
+    # DATABASE_PASSWORD: str
+    # DATABASE_HOST: str
+    # DATABASE_PORT: int
+    # DATABASE_NAME: str
+    # DRIVER: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
