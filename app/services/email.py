@@ -1,10 +1,9 @@
 
 import logging
-import smtplib
-
 from threading import Lock
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
+
+import resend
+from resend.exceptions import ResendError
 
 from app.core.config import get_settings
 
@@ -26,53 +25,30 @@ class EmailService:
 
             settings = get_settings()
 
-            if not settings.SMTP_EMAIL or not settings.SMTP_PASSWORD:
+            api_key = settings.RESEND_API_KEY.get_secret_value()
+            if not api_key:
                 raise RuntimeError(
-                    "SMTP_EMAIL and SMTP_PASSWORD must be configured."
+                    "RESEND_API_KEY must be configured."
                 )
+            if not settings.EMAIL_FROM:
+                raise RuntimeError("EMAIL_FROM must be configured.")
 
-            self.smtp_email = settings.SMTP_EMAIL
-            self.smtp_password = settings.SMTP_PASSWORD
-            self.smtp_server = settings.SMTP_SERVER or "smtp.gmail.com"
-            self.smtp_port = settings.SMTP_PORT or 587
+            resend.api_key = api_key
+            self.email_from = settings.EMAIL_FROM
 
             self._initialized = True
 
     def send_email(self, to: str, subject: str, html: str) -> None:
-
-        message = MIMEMultipart("alternative")
-
-        message["Subject"] = subject
-        message["From"] = self.smtp_email
-        message["To"] = to
-
-        message.attach(MIMEText(html, "html", "utf-8"))
-
-        stage = "connecting"
+        params: resend.Emails.SendParams = {
+            "from": self.email_from,
+            "to": [to],
+            "subject": subject,
+            "html": html,
+        }
         try:
-            with smtplib.SMTP(
-                self.smtp_server,
-                self.smtp_port,
-                timeout=15
-            ) as server:
-
-                stage = "SMTP greeting"
-                server.ehlo()
-                stage = "starting TLS"
-                server.starttls()
-                server.ehlo()
-
-                stage = "authenticating"
-                server.login(
-                    self.smtp_email,
-                    self.smtp_password
-                )
-
-                stage = "sending message"
-                server.send_message(message)
-
-        except (OSError, smtplib.SMTPException) as e:
-            logging.exception("SMTP email delivery failed during %s", stage)
+            resend.Emails.send(params)
+        except ResendError as e:
+            logging.exception("Resend email delivery failed")
             raise RuntimeError(
-                f"Email delivery failed during {stage}: {e}"
+                f"Email delivery failed: {e}"
             ) from e

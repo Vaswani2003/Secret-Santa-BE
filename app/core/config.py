@@ -7,10 +7,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     PORT: int = 9000
     HOST: str = "0.0.0.0"
-    SMTP_EMAIL: str
-    SMTP_PASSWORD: str
-    SMTP_SERVER: str 
-    SMTP_PORT: int
+    RESEND_API_KEY: SecretStr
+    EMAIL_FROM: str
     JWT_SECRET_KEY: SecretStr
 
     model_config = SettingsConfigDict(

@@ -157,10 +157,8 @@ class AuthenticationTests(unittest.TestCase):
     def test_jwt_secret_must_be_at_least_32_bytes(self) -> None:
         with self.assertRaises(ValidationError):
             Settings(
-                SMTP_EMAIL="sender@example.test",
-                SMTP_PASSWORD="unused",
-                SMTP_SERVER="smtp.example.test",
-                SMTP_PORT=587,
+                RESEND_API_KEY="re_test",
+                EMAIL_FROM="Secret Santa <sender@example.test>",
                 JWT_SECRET_KEY="short",
             )
 

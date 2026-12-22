@@ -8,7 +8,7 @@ retrieval.
 
 - Python 3.10 or newer
 - PostgreSQL database
-- SMTP account configured for STARTTLS email delivery
+- Resend account with a verified sending domain
 
 ## Setup
 
@@ -31,10 +31,8 @@ DATABASE_PORT=5432
 DATABASE_NAME=your_database_name
 DRIVER=postgresql+psycopg
 
-SMTP_EMAIL=sender@example.com
-SMTP_PASSWORD=your_smtp_password
-SMTP_SERVER=smtp.example.com
-SMTP_PORT=587
+RESEND_API_KEY=re_your_api_key
+EMAIL_FROM="Secret Santa <no-reply@example.com>"
 
 JWT_SECRET_KEY=replace-with-a-random-secret-at-least-32-bytes-long
 HOST=0.0.0.0
@@ -42,7 +40,8 @@ PORT=9000
 ```
 
 `JWT_SECRET_KEY` must be at least 32 bytes. Keep `.env` private and do not commit
-real credentials.
+real credentials. `EMAIL_FROM` must use a domain verified in Resend. Set
+`RESEND_API_KEY` and `EMAIL_FROM` in your Render service's environment settings.
 
 ## Run
 
@@ -58,7 +57,7 @@ empty. The API documentation is available at
 
 An APScheduler job runs once per minute while the application is running and
 marks expired OTPs inactive. OTP email delivery is queued as a FastAPI
-background task, so the `/email-2fa` response does not wait for SMTP delivery.
+background task, so the `/email-2fa` response does not wait for email delivery.
 OTP verification codes expire after five minutes. Access tokens expire after
 30 minutes.
 
