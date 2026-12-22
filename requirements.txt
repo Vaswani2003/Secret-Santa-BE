@@ -6,7 +6,8 @@ alembic
 pydantic
 pydantic-settings
 python-dotenv
-resend
+google-api-python-client
+google-auth
 PyJWT
 apscheduler
 asyncio

@@ -7,7 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     PORT: int = 9000
     HOST: str = "0.0.0.0"
-    RESEND_API_KEY: SecretStr
+    GMAIL_CLIENT_ID: SecretStr
+    GMAIL_CLIENT_SECRET: SecretStr
+    GMAIL_REFRESH_TOKEN: SecretStr
     EMAIL_FROM: str
     JWT_SECRET_KEY: SecretStr
 

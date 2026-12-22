@@ -8,7 +8,7 @@ retrieval.
 
 - Python 3.10 or newer
 - PostgreSQL database
-- Resend account with a verified sending domain
+- Gmail account with Gmail API OAuth credentials
 
 ## Setup
 
@@ -31,8 +31,10 @@ DATABASE_PORT=5432
 DATABASE_NAME=your_database_name
 DRIVER=postgresql+psycopg
 
-RESEND_API_KEY=re_your_api_key
-EMAIL_FROM="Secret Santa <no-reply@example.com>"
+GMAIL_CLIENT_ID=your_oauth_client_id
+GMAIL_CLIENT_SECRET=your_oauth_client_secret
+GMAIL_REFRESH_TOKEN=your_oauth_refresh_token
+EMAIL_FROM="Secret Santa <your-gmail-address@gmail.com>"
 
 JWT_SECRET_KEY=replace-with-a-random-secret-at-least-32-bytes-long
 HOST=0.0.0.0
@@ -40,8 +42,18 @@ PORT=9000
 ```
 
 `JWT_SECRET_KEY` must be at least 32 bytes. Keep `.env` private and do not commit
-real credentials. `EMAIL_FROM` must use a domain verified in Resend. Set
-`RESEND_API_KEY` and `EMAIL_FROM` in your Render service's environment settings.
+real credentials. Enable the Gmail API in Google Cloud, create OAuth client
+credentials, and authorize the Gmail account with the
+`https://www.googleapis.com/auth/gmail.send` scope to obtain a refresh token.
+Google's [OAuth 2.0 Playground](https://developers.google.com/oauthplayground/)
+can be used with your own OAuth client credentials. `EMAIL_FROM` must be the
+authorized Gmail address or one of its configured send-as aliases. Set all
+four email variables in your Render service's environment settings.
+
+An OAuth consent screen configured for an external user type and "Testing"
+publishes refresh tokens that expire after seven days when using Gmail scopes.
+For continuous operation, configure the consent screen for production and
+complete any Google verification required for your app.
 
 ## Run
 

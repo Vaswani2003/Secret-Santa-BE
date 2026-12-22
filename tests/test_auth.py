@@ -157,7 +157,9 @@ class AuthenticationTests(unittest.TestCase):
     def test_jwt_secret_must_be_at_least_32_bytes(self) -> None:
         with self.assertRaises(ValidationError):
             Settings(
-                RESEND_API_KEY="re_test",
+                GMAIL_CLIENT_ID="client-id",
+                GMAIL_CLIENT_SECRET="client-secret",
+                GMAIL_REFRESH_TOKEN="refresh-token",
                 EMAIL_FROM="Secret Santa <sender@example.test>",
                 JWT_SECRET_KEY="short",
             )
