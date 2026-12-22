@@ -1,0 +1,66 @@
+
+[
+    {
+        "id": "wishlist",
+        "label": "Is there anything you've had your eye on lately?",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Something you've been meaning to buy, a book you've wanted to read, a gadget you've been checking out..."
+    },
+    {
+        "id": "dislikes",
+        "label": "Anything you'd rather NOT receive?",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Things you already own, allergies, stuff that isn't really your vibe..."
+    },
+    {
+        "id": "interests",
+        "label": "What are you into these days?",
+        "type": "multiselect",
+        "required": false,
+        "options": [
+            "Books & Reading",
+            "Technology & Gadgets",
+            "Music",
+            "Movies & TV",
+            "Gaming",
+            "Fashion & Accessories",
+            "Art & Creativity",
+            "Fitness & Sports",
+            "Travel & Outdoors",
+            "Food & Cooking",
+            "Home & Decor",
+            "Collectibles",
+            "Other"
+        ]
+    },
+    {
+        "id": "favorite_colors",
+        "label": "Any favourite colours?",
+        "type": "multiselect",
+        "required": false,
+        "options": [
+            "Black",
+            "White",
+            "Blue",
+            "Green",
+            "Red",
+            "Pink",
+            "Purple",
+            "Yellow",
+            "Orange",
+            "Brown",
+            "Grey",
+            "Pastel shades",
+            "No preference"
+        ]
+    },
+    {
+        "id": "personal_note",
+        "label": "Anything else your Secret Santa should know?",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Your taste, preferences, favourite brands, random interests, or just a hint..."
+    }
+]
